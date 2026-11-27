@@ -1,39 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="portfolio.css">
+    <title>Projects | Shashikumar Poludasari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mainpage.css">
 </head>
 <body>
-    <div class="top">
-        <div>
-            <h1>MY PROJECTS</h1>
-            
-            <h3></h3>
-        </div>
+    <div class="ambient-bg">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
     </div>
-    <div class="apt">
-        <div>
-            <h3><a href="www.gppgle.com">SIGN LANGUAGE DETECTION</a></h3>
-            <p>One of the non-verbal communication techniques utilised in sign language is the hand gesture. It is mostly used by deaf and dumb individuals to communicate with other people or among themselves when they have hearing or speech issues. Many makers around the world have created various sign language systems, but they are neither adaptable nor cost-effective for end users. So, inorder to enable deaf and dumb people communicate with normal people and each other more efficiently, software that can automatically detect sign language is presented in this work as a system prototype. The two emerging topics of study are pattern recognition and gesture recognition. Hand gestures play a crucial role in nonverbal communication and are essential to daily living.<a href="https://github.com/Poludasarishashikumar/SignLanguage_Detection_Project">Full Project Details</a></br></br></br>
-                <h7>Programming Language</h7>
-                <p>-Python
-                </p>
-            </p>
-            <img src="img\proj.gif" height="350vh" width="715vw" style="position: absolute;
-            margin-block: -18rem;
-            opacity: 29%;
-            z-index: -1;">
-        </div>
-    </div>
-    <!--<div class="apt2" >
-        <div>
-        </div>
-    </div>-->
 
-    
+    <header class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-badge">SP</div>
+                <div class="brand-text">Shashikumar<span>.dev</span></div>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline btn-sm">← Back to Main Portfolio</a>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 110px;">
+        <section id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Project Showcase</span>
+                    <h1 class="section-title">Featured Engineering Projects</h1>
+                    <p class="section-subtitle">
+                        Production systems and software applications engineered by Shashikumar Poludasari.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div>
+                            <div class="project-top-bar">
+                                <span class="project-category-badge badge-saas">B2B SaaS Billing Platform</span>
+                                <span class="project-impact-pill">10k+ MAU • 15+ Modules</span>
+                            </div>
+                            <h3 class="project-title">Account Console</h3>
+                            <p class="project-summary">
+                                Multi-tenant B2B SaaS billing and account management platform supporting contracts, invoicing, subscriptions, usage metering, payments, products/services and customer account management.
+                            </p>
+                            <ul class="project-features">
+                                <li><span>▹</span> Integrated with Stripe for payment processing and QuickBooks for accounting synchronization.</li>
+                                <li><span>▹</span> Worked across AC2 modernization and legacy module migration.</li>
+                            </ul>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span class="stack-tag">Ruby on Rails</span>
+                                <span class="stack-tag">MySQL</span>
+                                <span class="stack-tag">MongoDB</span>
+                                <span class="stack-tag">Stripe</span>
+                                <span class="stack-tag">QuickBooks</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div>
+                            <div class="project-top-bar">
+                                <span class="project-category-badge badge-security">Identity &amp; Access</span>
+                                <span class="project-impact-pill">~2× Faster Login</span>
+                            </div>
+                            <h3 class="project-title">Centralized Authentication Platform</h3>
+                            <p class="project-summary">
+                                Unified Single Sign-On and login analytics platform across authentication methods and applications.
+                            </p>
+                            <ul class="project-features">
+                                <li><span>▹</span> Engineered passwordless SSO, enabling approximately 2× faster login.</li>
+                                <li><span>▹</span> Built admin analytics for login activity across authentication methods and applications.</li>
+                                <li><span>▹</span> Resolved backend and frontend issues to improve platform stability.</li>
+                            </ul>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span class="stack-tag">React</span>
+                                <span class="stack-tag">JavaScript</span>
+                                <span class="stack-tag">REST APIs</span>
+                                <span class="stack-tag">SSO</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div>
+                            <div class="project-top-bar">
+                                <span class="project-category-badge badge-ai">AI-Powered CMS</span>
+                                <span class="project-impact-pill">+40% Content Speed</span>
+                            </div>
+                            <h3 class="project-title">Content Management System</h3>
+                            <p class="project-summary">
+                                Multi-client Content Management System integrated with generative AI capabilities.
+                            </p>
+                            <ul class="project-features">
+                                <li><span>▹</span> Implemented OpenAI integration, improving content creation speed by approximately 40% for multiple clients.</li>
+                                <li><span>▹</span> Migrated deprecated gems to modern, secure Ruby gems, improving system stability.</li>
+                            </ul>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span class="stack-tag">Ruby on Rails</span>
+                                <span class="stack-tag">MongoDB</span>
+                                <span class="stack-tag">JavaScript</span>
+                                <span class="stack-tag">OpenAI</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div>
+                            <div class="project-top-bar">
+                                <span class="project-category-badge badge-ml">Machine Learning</span>
+                                <span class="project-impact-pill">Team Lead</span>
+                            </div>
+                            <h3 class="project-title">Sign Language Detection System</h3>
+                            <p class="project-summary">
+                                Real-time hand gesture and pattern recognition prototype to assist speech and hearing-impaired individuals in communicating seamlessly.
+                            </p>
+                            <ul class="project-features">
+                                <li><span>▹</span> Automatic sign language recognition built with Python and computer vision.</li>
+                            </ul>
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-stack">
+                                <span class="stack-tag">Python</span>
+                                <span class="stack-tag">Machine Learning</span>
+                            </div>
+                            <a href="https://github.com/Poludasarishashikumar/SignLanguage_Detection_Project" target="_blank" rel="noopener" class="project-link">GitHub Repo ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
