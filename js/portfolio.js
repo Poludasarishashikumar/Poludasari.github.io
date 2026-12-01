@@ -145,19 +145,34 @@ document.addEventListener('DOMContentLoaded', () => {
             cursorGlow.style.opacity = '0';
         });
 
-        // Smooth spring interpolation loop for ring & ambient spotlight
+        // Smooth spring interpolation loop (sleeps automatically when cursor settles)
+        let cursorRafId = null;
         const animateCursor = () => {
-            ringX += (mouseX - ringX) * 0.18;
-            ringY += (mouseY - ringY) * 0.18;
-            glowX += (mouseX - glowX) * 0.09;
-            glowY += (mouseY - glowY) * 0.09;
+            const dxRing = mouseX - ringX;
+            const dyRing = mouseY - ringY;
+            const dxGlow = mouseX - glowX;
+            const dyGlow = mouseY - glowY;
+
+            ringX += dxRing * 0.18;
+            ringY += dyRing * 0.18;
+            glowX += dxGlow * 0.09;
+            glowY += dyGlow * 0.09;
 
             cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
             cursorGlow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
 
-            requestAnimationFrame(animateCursor);
+            if (Math.abs(dxGlow) > 0.2 || Math.abs(dyGlow) > 0.2) {
+                cursorRafId = requestAnimationFrame(animateCursor);
+            } else {
+                cursorRafId = null;
+            }
         };
-        animateCursor();
+
+        window.addEventListener('mousemove', () => {
+            if (!cursorRafId && !document.hidden) {
+                cursorRafId = requestAnimationFrame(animateCursor);
+            }
+        }, { passive: true });
 
         // Morph cursor on interactive elements
         const interactiveSelectors = 'a, button, input, textarea, .project-card, .skill-category-card, .domain-chip';
@@ -601,6 +616,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
 
         const drawParticles = () => {
+            if (document.hidden) {
+                requestAnimationFrame(drawParticles);
+                return;
+            }
             ctx.clearRect(0, 0, width, height);
             ctx.fillStyle = 'rgba(99, 102, 241, 0.5)';
 
@@ -616,11 +635,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Connect to pointer if nearby
+                // Connect to pointer if nearby (squared check avoids unnecessary sqrt)
                 const pdx = p.x - pointer.x;
                 const pdy = p.y - pointer.y;
-                const pDist = Math.hypot(pdx, pdy);
-                if (pDist < 160) {
+                const pDistSq = pdx * pdx + pdy * pdy;
+                if (pDistSq < 25600) {
+                    const pDist = Math.sqrt(pDistSq);
                     ctx.beginPath();
                     ctx.strokeStyle = `rgba(6, 182, 212, ${0.32 * (1 - pDist / 160)})`;
                     ctx.lineWidth = 1;
@@ -632,8 +652,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Connect nearby particles
                 for (let j = i + 1; j < particles.length; j++) {
                     const p2 = particles[j];
-                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 125) {
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq < 15625) {
+                        const dist = Math.sqrt(distSq);
                         ctx.beginPath();
                         ctx.strokeStyle = `rgba(99, 102, 241, ${0.14 * (1 - dist / 125)})`;
                         ctx.lineWidth = 0.7;

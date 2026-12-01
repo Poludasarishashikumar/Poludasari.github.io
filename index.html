@@ -7,13 +7,20 @@
     <meta name="description" content="Portfolio of Shashikumar Poludasari — Software Engineer with 2+ years of experience building multi-tenant B2B SaaS applications with Ruby on Rails, React, JavaScript, REST APIs, MySQL, and MongoDB.">
     <meta name="author" content="Shashikumar Poludasari">
 
-    <!-- Google Fonts -->
+    <!-- Inline SVG Favicon (Zero Extra Network Requests) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='800' font-size='28'%3ESP%3C/text%3E%3C/svg%3E">
+
+    <!-- Non-Render-Blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap">
+    </noscript>
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="mainpage.css">
+    <script src="js/portfolio.js" defer></script>
 </head>
 <body>
 
@@ -196,7 +203,7 @@
                         <div class="developer-profile-card spotlight-card tilt-card">
                             <div class="profile-header">
                                 <div class="avatar-wrapper">
-                                    <img src="img/header/1.jpg" alt="Shashikumar Poludasari">
+                                    <img src="img/avatar.jpg" width="84" height="84" decoding="async" fetchpriority="high" alt="Shashikumar Poludasari">
                                     <div class="verified-badge" title="Verified Engineer">✓</div>
                                 </div>
                                 <div class="profile-meta">
@@ -1091,15 +1098,13 @@
                     © <span id="current-year">2026</span> Shashikumar Poludasari. Crafted with precision &amp; modern web standards.
                 </p>
                 <ul class="footer-links">
-                    <li><a href="about.html">CV View</a></li>
-                    <li><a href="portfolio.html">Projects View</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
                     <li><a href="https://github.com/Poludasarishashikumar" target="_blank" rel="noopener">GitHub</a></li>
                 </ul>
             </div>
         </div>
     </footer>
-
-    <!-- Interactive Portfolio Scripts -->
-    <script src="js/portfolio.js"></script>
 </body>
 </html>
