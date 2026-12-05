@@ -1,18 +1,27 @@
-# Shashikumar Poludasari — Software Engineer Portfolio
+# Shashikumar Poludasari — React Portfolio
 
-Live personal portfolio and interactive resume for **Shashikumar Poludasari**, Software Engineer specializing in **Ruby on Rails, React, JavaScript, REST APIs, MySQL, and MongoDB**.
+Modern, ultra-responsive **React + Vite** personal portfolio and interactive resume for **Shashikumar Poludasari**, Software Engineer specializing in **Ruby on Rails, React, JavaScript, REST APIs, MySQL, and MongoDB**.
 
-## Highlights
-- **2+ Years Production Experience** building multi-tenant B2B SaaS applications supporting **10k+ monthly active users**.
-- **15+ Functional Areas Delivered** on *Account Console* (Contracts, Invoicing, Subscriptions, Usage Metering, Stripe Payments, QuickBooks Sync, RBAC, and AC2 Modernization).
-- **Featured Projects**:
-  - **Account Console** (`Ruby on Rails`, `MySQL`, `MongoDB`, `Stripe`, `QuickBooks`)
-  - **Centralized Authentication Platform** (`React`, Passwordless SSO — ~2× faster login, Admin Analytics)
-  - **AI Content Management System** (`Ruby on Rails`, `MongoDB`, `JavaScript`, `OpenAI` — +40% content creation speed)
-  - **Sign Language Detection System** (`Python`, Machine Learning)
+## Features
+- **React + Vite Modular Architecture** (`src/components/`, `src/data/portfolioData.js`, `src/styles/portfolio.css`)
+- **Responsive Across All Screens** (`320px` mobile to `4K` desktop, zero horizontal overflow)
+- **Circular Spreading Theme Transition** (Dark ↔ Light via View Transitions API + radial fallback)
+- **Interactive Glowing Cursor, Card Spotlight & 3D Tilt** (auto-sleeps when idle, disabled on touch devices)
+- **Zero-Jitter Name & Role Typing Animations**
+- **Unique Scroll Experience** (Top laser progress bar, right-side section rail, self-drawing timeline beam, circular progress back-to-top button, parallax orbs)
+- **Built-In Official 1-Page Printable Resume Modal** (`Print / Save PDF`)
 
-## Running Locally
-Open `index.html` directly in any browser or serve locally:
+## Commands
 ```bash
-python -m http.server 8000
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build production bundle
+npm run build
+
+# Preview production build
+npm run preview
 ```
